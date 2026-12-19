@@ -11,8 +11,12 @@ LINE = (
 
 def main() -> None:
     assert 1 <= len(LINE) <= 120, len(LINE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+    try:
+        os.makedirs("/output", exist_ok=True)
+        target = "/output/entry.txt"
+    except OSError:
+        target = "entry.txt"
+    with open(target, "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
 
 
